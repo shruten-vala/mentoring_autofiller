@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Mentor Autofill Extension",
+  "version": "2.0",
+  "description": "Autofill mentoring forms automatically using 156 student dataset",
+
+  "permissions": ["activeTab", "tabs", "scripting"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://ums.paruluniversity.ac.in/*", "<all_urls>"],
+      "js": ["dataset.js", "content.js"]
+    }
+  ],
+
+  "commands": {
+    "random-fill": {
+      "suggested_key": {
+        "default": "Ctrl+M",
+        "mac": "Command+M"
+      },
+      "description": "Auto-fill mentoring form for current student"
+    }
+  }
+}
